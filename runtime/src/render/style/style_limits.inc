@@ -1,0 +1,1 @@
+#define CREACT_MAX_SHADOWS 8

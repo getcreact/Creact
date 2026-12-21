@@ -1,0 +1,40 @@
+include_guard(GLOBAL)
+
+add_library(creact_input OBJECT
+        src/input/hit_bounds.cpp
+        src/input/hit_test.cpp
+        src/input/node_coordinates.cpp
+        src/input/router.cpp
+        src/input/router/context.cpp
+        src/input/router/cursor.cpp
+        src/input/router/event_json.cpp
+        src/input/router/event_json_path.cpp
+        src/input/router/event_router.cpp
+        src/input/router/field_caret.cpp
+        src/input/router/focus.cpp
+        src/input/router/focus_order.cpp
+        src/input/router/gamepad.cpp
+        src/input/router/gesture.cpp
+        src/input/router/hover.cpp
+        src/input/router/key_codes.cpp
+        src/input/router/key_names.cpp
+        src/input/router/keyboard.cpp
+        src/input/router/keyboard_scroll.cpp
+        src/input/router/pointer.cpp
+        src/input/router/pointer_capture.cpp
+        src/input/router/pointer_clicks.cpp
+        src/input/router/pointer_fields.cpp
+        src/input/router/pointer_motion.cpp
+        src/input/router/pointer_press.cpp
+        src/input/router/pointer_state.cpp
+        src/input/router/scroll.cpp
+        src/input/router/scroll_watcher.cpp
+        src/input/router/scrollbar_input.cpp
+        src/input/router/soft_keyboard_reveal.cpp
+        src/input/router/text_editing.cpp
+        src/input/router/velocity_tracker.cpp
+        src/input/router/wheel.cpp
+        src/input/router/window_event_json.cpp
+        src/input/router/window_tracker.cpp
+)
+target_link_libraries(creact_input PUBLIC creact_core)

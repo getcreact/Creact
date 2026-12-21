@@ -1,0 +1,72 @@
+{
+  "name": "vite-plugin-creact",
+  "version": "1.0.0",
+  "description": "Vite plugin that compiles a React app and its CSS into a single JS bundle plus JSON style tables for the creact runtime.",
+  "keywords": [
+    "vite",
+    "vite-plugin",
+    "react",
+    "css",
+    "creact",
+    "quickjs",
+    "game-ui"
+  ],
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/getcreact/Creact.git",
+    "directory": "compiler/vite-plugin-creact"
+  },
+  "homepage": "https://getcreact.com",
+  "bugs": {
+    "url": "https://github.com/getcreact/Creact/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "THIRD-PARTY-NOTICES.md"
+  ],
+  "scripts": {
+    "clean": "bun ../../scripts/package-files.ts clean",
+    "build": "bun ../../scripts/package-files.ts clean && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "test": "bun test tests",
+    "prepack": "bun ../../scripts/package-files.ts copy-legal",
+    "postpack": "bun ../../scripts/package-files.ts remove-legal",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "creact": ">=0.1.0",
+    "vite": ">=6"
+  },
+  "dependencies": {
+    "@babel/parser": "^7.29.0",
+    "@babel/traverse": "^7.29.0",
+    "@babel/types": "^7.29.0",
+    "esbuild": "^0.28.0",
+    "lightningcss": "^1.32.0",
+    "magic-string": "^0.30.0"
+  },
+  "devDependencies": {
+    "@types/babel__traverse": "^7.28.0",
+    "@types/bun": "^1.3.13",
+    "@types/node": "^22.0.0",
+    "postcss": "^8.4.45",
+    "tailwindcss": "^3.4.10",
+    "typescript": "^5.7.0",
+    "vite": "^6.0.5"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

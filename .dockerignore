@@ -1,0 +1,15 @@
+build/
+build-*/
+cmake-build-*/
+out/
+
+node_modules/
+**/node_modules/
+**/dist/
+
+.git/
+.idea/
+.vscode/
+.vs/
+*.log
+*.tmp

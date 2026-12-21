@@ -1,0 +1,12 @@
+#include "render/backend/gl/embedded_shaders.h"
+
+namespace creact::glsl {
+    namespace {
+        constexpr ShaderFile kShaderFiles[] = {
+@CREACT_EMBEDDED_GL_SHADERS@        };
+    }
+
+    std::span<const ShaderFile> embeddedShaderFiles() {
+        return kShaderFiles;
+    }
+}

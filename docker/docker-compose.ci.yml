@@ -1,0 +1,139 @@
+name: creact-ci
+
+x-ci: &ci
+  build:
+    context: .
+    dockerfile: Dockerfile.ci
+  image: creact-ci:latest
+  pull_policy: build
+  working_dir: /src
+  environment:
+    CCACHE_DIR: /ccache
+    CCACHE_MAXSIZE: 5G
+    CMAKE_C_COMPILER_LAUNCHER: ccache
+    CMAKE_CXX_COMPILER_LAUNCHER: ccache
+    CREACT_CI_JOBS: ${CREACT_CI_JOBS:-}
+
+services:
+  ts:
+    <<: *ci
+    command: [bash, /src/docker/ci.sh, ts]
+    volumes:
+      - ..:/src
+      - bun-cache:/bun-cache
+      - node-modules:/src/node_modules
+      - node-modules-runtime-js:/src/compiler/runtime-js/node_modules
+      - node-modules-vite-plugin:/src/compiler/vite-plugin-creact/node_modules
+
+  cpp-default:
+    <<: *ci
+    command: [bash, /src/docker/ci.sh, cpp-default]
+    volumes:
+      - ..:/src
+      - build-default:/build
+      - deps-default:/deps
+      - ccache:/ccache
+
+  cpp-debug:
+    <<: *ci
+    command: [bash, /src/docker/ci.sh, cpp-debug]
+    volumes:
+      - ..:/src
+      - build-debug:/build
+      - deps-debug:/deps
+      - ccache:/ccache
+
+  cpp-json-protocol:
+    <<: *ci
+    command: [bash, /src/docker/ci.sh, cpp-json-protocol]
+    volumes:
+      - ..:/src
+      - build-json-protocol:/build
+      - deps-json-protocol:/deps
+      - ccache:/ccache
+
+  cpp-sdl3gpu-only:
+    <<: *ci
+    command: [bash, /src/docker/ci.sh, cpp-sdl3gpu-only]
+    volumes:
+      - ..:/src
+      - build-sdl3gpu-only:/build
+      - deps-sdl3gpu-only:/deps
+      - ccache:/ccache
+
+  cpp-opengl-only:
+    <<: *ci
+    command: [bash, /src/docker/ci.sh, cpp-opengl-only]
+    volumes:
+      - ..:/src
+      - build-opengl-only:/build
+      - deps-opengl-only:/deps
+      - ccache:/ccache
+
+  cpp-sanitizers:
+    <<: *ci
+    command: [bash, /src/docker/ci.sh, cpp-sanitizers]
+    volumes:
+      - ..:/src
+      - build-sanitizers:/build
+      - deps-sanitizers:/deps
+      - ccache:/ccache
+
+  consumer:
+    <<: *ci
+    command: [bash, /src/docker/ci.sh, consumer]
+    volumes:
+      - ..:/src
+      - build-consumer:/build
+      - deps-consumer:/deps
+      - ccache:/ccache
+
+  deps:
+    <<: *ci
+    command: [bun, run, scripts/deps.ts, check, --strict, --hashes, --markdown, deps-report.md]
+    volumes:
+      - ..:/src
+
+  windows-cross:
+    <<: *ci
+    command: [bash, /src/docker/ci.sh, windows-cross]
+    volumes:
+      - ..:/src
+      - build-windows-cross:/build
+      - deps-windows-cross:/deps
+      - ccache:/ccache
+
+  macos-cross:
+    <<: *ci
+    command: [bash, /src/docker/ci.sh, macos-cross]
+    volumes:
+      - ..:/src
+      - build-macos-cross:/build
+      - deps-macos-cross:/deps
+      - ccache:/ccache
+      - ${CREACT_MACOS_SDK_DIR:-/opt/mac}:/opt/mac:ro
+
+volumes:
+  bun-cache:
+  node-modules:
+  node-modules-runtime-js:
+  node-modules-vite-plugin:
+  ccache:
+  build-default:
+  build-debug:
+  build-json-protocol:
+  build-sdl3gpu-only:
+  build-opengl-only:
+  build-sanitizers:
+  build-consumer:
+  build-windows-cross:
+  build-macos-cross:
+  deps-default:
+  deps-debug:
+  deps-json-protocol:
+  deps-sdl3gpu-only:
+  deps-opengl-only:
+  deps-sanitizers:
+  deps-consumer:
+  deps-windows-cross:
+  deps-macos-cross:

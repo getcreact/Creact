@@ -1,0 +1,29 @@
+.root {
+    width: 100%;
+    height: 100%;
+    background-color: #111827;
+}
+
+.title {
+    color: #f8fafc;
+    font-size: 28px;
+}
+
+.button {
+    padding: 12px 20px;
+    border-radius: 8px;
+    background-color: #3b82f6;
+}
+
+.button:hover {
+    background-color: #2563eb;
+}
+
+.button:active {
+    background-color: #1d4ed8;
+}
+
+.button-label {
+    color: #ffffff;
+    font-size: 18px;
+}

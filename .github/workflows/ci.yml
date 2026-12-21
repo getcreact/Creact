@@ -1,0 +1,65 @@
+name: ci
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    name: ${{ matrix.name }}
+    if: github.event_name != 'pull_request' || !github.event.pull_request.head.repo.fork
+    runs-on: [ self-hosted, sprintrunner ]
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - service: ts
+            name: bun tests + typecheck
+          - service: cpp-default
+            name: linux default (SDL3GPU + OpenGL)
+          - service: cpp-debug
+            name: linux debug (assertions, _GLIBCXX_ASSERTIONS)
+          - service: cpp-json-protocol
+            name: linux JSON protocol (CREACT_COMMAND_RING=OFF)
+          - service: cpp-sdl3gpu-only
+            name: linux SDL3GPU only
+          - service: cpp-opengl-only
+            name: linux OpenGL only
+          - service: cpp-sanitizers
+            name: linux sanitizers (ASan+UBSan, clang)
+          - service: consumer
+            name: consumer project (add_subdirectory, FetchContent)
+          - service: windows-cross
+            name: windows x64 cross build (llvm-mingw)
+          - service: macos-cross
+            name: macos arm64 cross build
+    steps:
+      - name: Select build cache
+        run: command -v sprint-state >/dev/null && sprint-state select "$SERVICE" || true
+        env:
+          SERVICE: ${{ matrix.service }}
+
+      - name: Reclaim workspace ownership
+        run: docker run --rm -v "$GITHUB_WORKSPACE":/ws alpine chown -R "$(id -u):$(id -g)" /ws || true
+
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: ${{ matrix.name }}
+        working-directory: docker
+        run: |
+          docker compose -f docker-compose.ci.yml build ${{ matrix.service }}
+          docker compose -f docker-compose.ci.yml run --rm ${{ matrix.service }}

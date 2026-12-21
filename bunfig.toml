@@ -1,0 +1,2 @@
+[test]
+preload = ["./compiler/runtime-js/tests/preload.ts"]

@@ -1,0 +1,43 @@
+{
+  "SDL3": {
+    "repo": "libsdl-org/SDL",
+    "tag": "release-3.4.8",
+    "track": "release-3.",
+    "commit": "d9d5536704d585616d4db3c8ba3c4ff6fc2757e1",
+    "sha256": "44b617821ea70cb6515a05f962d4133a5e32c1011c98a2f1daea01a187279a43"
+  },
+  "quickjs_ng": {
+    "repo": "quickjs-ng/quickjs",
+    "tag": "v0.15.1",
+    "track": "v",
+    "commit": "fd0a0210b7be00957751871e7e01b8291268fc29",
+    "sha256": "39d931489e99f80b496f900f88d67d7aad6b5f25ce83810a408eb42f6af6839e"
+  },
+  "yoga": {
+    "repo": "facebook/yoga",
+    "tag": "v3.2.1",
+    "track": "v",
+    "commit": "042f5013152eb81c1552dec945b88f7b95ca350f",
+    "sha256": "4742f41722a16f181e3da37abf943390db1e928f00f26402cb154662ae7f110f"
+  },
+  "stb": {
+    "repo": "nothings/stb",
+    "branch": "master",
+    "commit": "f0569113c93ad095470c54bf34a17b36646bbbb5",
+    "sha256": "4d05c96640ae3a8cbdafdad8d344b50ce610802f78aee80154acdb8e266282e0"
+  },
+  "thorvg": {
+    "repo": "thorvg/thorvg",
+    "tag": "v1.1.2",
+    "track": "v",
+    "commit": "b004a778f53a5df61f06be45748761ae42c52dda",
+    "sha256": "975920be9ca4539498358e9bc744d4df291ab7024421e9a48267e8b62c93102f"
+  },
+  "doctest": {
+    "repo": "doctest/doctest",
+    "tag": "v2.4.12",
+    "track": "v",
+    "commit": "1da23a3e8119ec5cce4f9388e91b065e20bf06f5",
+    "sha256": "3ffeeefdd63fa4978a9a835b6007dcbe8d28de45411665285516b3490ca253df"
+  }
+}

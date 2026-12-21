@@ -1,0 +1,104 @@
+name: pinned deps
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: pinned-deps
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  issues: write
+
+env:
+  ISSUE_LABEL: pinned-deps
+  ISSUE_TITLE: Pinned dependencies are behind upstream
+
+jobs:
+  check:
+    name: check pins against upstream
+    runs-on: [ self-hosted, vps ]
+    steps:
+      - name: Reclaim workspace ownership
+        run: docker run --rm -v "$GITHUB_WORKSPACE":/ws alpine chown -R "$(id -u):$(id -g)" /ws || true
+
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Check pins
+        id: check
+        working-directory: docker
+        run: |
+          docker compose -f docker-compose.ci.yml build deps
+
+          set +e
+          docker compose -f docker-compose.ci.yml run --rm deps
+          status=$?
+          set -e
+
+          if [ "$status" -ge 2 ]; then
+            echo "::error::a pin could not be checked or does not match upstream"
+            exit 1
+          fi
+
+          if [ "$status" -eq 1 ]; then
+            echo "outdated=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "outdated=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open, update or close the tracking issue
+        uses: actions/github-script@v7
+        env:
+          OUTDATED: ${{ steps.check.outputs.outdated }}
+        with:
+          script: |
+            const fs = require("fs");
+            const {owner, repo} = context.repo;
+            const label = process.env.ISSUE_LABEL;
+            const outdated = process.env.OUTDATED === "true";
+
+            try {
+              await github.rest.issues.getLabel({owner, repo, name: label});
+            } catch {
+              await github.rest.issues.createLabel({
+                owner,
+                repo,
+                name: label,
+                color: "BFD4F2",
+                description: "Upstream has a newer release than a pin in cmake/dependencies.json",
+              });
+            }
+
+            const open = await github.rest.issues.listForRepo({owner, repo, state: "open", labels: label, per_page: 1});
+            const issue = open.data[0]?.number;
+
+            if (outdated) {
+              const body = fs.readFileSync("deps-report.md", "utf8");
+              if (issue) {
+                await github.rest.issues.update({owner, repo, issue_number: issue, body});
+                core.info(`Updated #${issue}.`);
+              } else {
+                await github.rest.issues.create({owner, repo, title: process.env.ISSUE_TITLE, labels: [label], body});
+              }
+              return;
+            }
+
+            if (issue) {
+              await github.rest.issues.createComment({
+                owner,
+                repo,
+                issue_number: issue,
+                body: "Every pin in cmake/dependencies.json is current.",
+              });
+              await github.rest.issues.update({owner, repo, issue_number: issue, state: "closed"});
+              core.info(`Closed #${issue}.`);
+              return;
+            }
+
+            core.info("Every pin is current.");

@@ -1,0 +1,133 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.5.14/schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "includes": [
+      "**/*.ts",
+      "**/*.tsx",
+      "**/*.js",
+      "**/*.jsx",
+      "**/*.mjs",
+      "**/*.json",
+      "!**/dist",
+      "!**/node_modules",
+      "!**/fixtures",
+      "!cmake-build-*",
+      "!build*",
+      "!bun.lock",
+      "!**/tsconfig*.json",
+      "!compiler/runtime-js/src/globals/intl/data/numbers.ts",
+      "!compiler/runtime-js/src/reconciler/wire/interned-table.ts",
+      "!compiler/runtime-js/src/reconciler/wire/opcodes.ts",
+      "!compiler/runtime-js/src/reconciler/style/native-capabilities.ts",
+      "!compiler/vite-plugin-creact/src/emit/native-capabilities.ts"
+    ]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 120,
+    "lineEnding": "lf"
+  },
+  "javascript": {
+    "formatter": {
+      "lineWidth": 190,
+      "quoteStyle": "double",
+      "jsxQuoteStyle": "double",
+      "semicolons": "always",
+      "trailingCommas": "all",
+      "bracketSpacing": false,
+      "arrowParentheses": "always"
+    }
+  },
+  "json": {
+    "formatter": {
+      "enabled": true,
+      "indentWidth": 2
+    }
+  },
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": "off"
+      }
+    }
+  },
+  "linter": {
+    "enabled": true,
+    "domains": {
+      "react": "recommended"
+    },
+    "rules": {
+      "preset": "recommended",
+      "a11y": "off",
+      "style": {
+        "noNonNullAssertion": "off"
+      },
+      "suspicious": {
+        "noExplicitAny": "off",
+        "noAssignInExpressions": "warn"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["compiler/runtime-js/**"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noPrototypeBuiltins": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["compiler/runtime-js/src/reconciler/wire/command-ring.ts"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noSelfCompare": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "compiler/vite-plugin-creact/src/values/color-convert.ts",
+        "compiler/vite-plugin-creact/src/values/units.ts"
+      ],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noPrecisionLoss": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["compiler/vite-plugin-creact/src/emit/font-family.ts"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noControlCharactersInRegex": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["compiler/runtime-js/src/bridge/hooks.tsx"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "useExhaustiveDependencies": "off"
+          }
+        }
+      }
+    }
+  ]
+}

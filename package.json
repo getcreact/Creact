@@ -1,0 +1,37 @@
+{
+  "name": "creact-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Workspace root. The library lives under runtime/ (C++), build tooling under compiler/.",
+  "workspaces": [
+    "compiler/*"
+  ],
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0",
+    "bun": ">=1.1.0"
+  },
+  "scripts": {
+    "setup": "bun run scripts/setup.ts",
+    "doctor": "bun run scripts/doctor.ts",
+    "check:shadercross": "bun run scripts/check-shadercross.ts",
+    "bench": "bun run scripts/bench.ts",
+    "deps:check": "bun run scripts/deps.ts check",
+    "deps:pin": "bun run scripts/deps.ts pin",
+    "generate": "bun run scripts/generate.ts",
+    "build:tooling": "bun run --filter='vite-plugin-creact' build && bun run --filter='creact' build",
+    "test": "bun test tools/tests compiler/vite-plugin-creact/tests compiler/runtime-js/tests",
+    "lint": "biome lint .",
+    "lint:fix": "biome lint --write .",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "format:cpp": "bun run scripts/format-cpp.ts",
+    "format:cpp:check": "bun run scripts/format-cpp.ts --check",
+    "check": "biome check --error-on-warnings . && bun run format:cpp:check",
+    "typecheck": "bun run --filter='vite-plugin-creact' typecheck && bun run --filter='creact' typecheck && tsc -p tools/tsconfig.json"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.5.14",
+    "@wasm-fmt/clang-format": "23.1.6"
+  }
+}

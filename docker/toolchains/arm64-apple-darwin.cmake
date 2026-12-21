@@ -1,0 +1,42 @@
+set(CMAKE_SYSTEM_NAME Darwin)
+set(CMAKE_SYSTEM_PROCESSOR arm64)
+set(CMAKE_OSX_ARCHITECTURES arm64)
+set(CMAKE_OSX_DEPLOYMENT_TARGET 12.0)
+
+if (NOT DEFINED CREACT_DARWIN_SDK)
+    set(CREACT_DARWIN_SDK /opt/mac/MacOSX.sdk)
+endif ()
+set(CMAKE_OSX_SYSROOT ${CREACT_DARWIN_SDK})
+
+set(CMAKE_C_COMPILER clang)
+set(CMAKE_CXX_COMPILER clang++)
+set(CMAKE_OBJC_COMPILER clang)
+set(CMAKE_OBJCXX_COMPILER clang++)
+set(CMAKE_ASM_COMPILER clang)
+
+set(_creact_triple arm64-apple-macos12)
+set(CMAKE_C_COMPILER_TARGET ${_creact_triple})
+set(CMAKE_CXX_COMPILER_TARGET ${_creact_triple})
+set(CMAKE_OBJC_COMPILER_TARGET ${_creact_triple})
+set(CMAKE_OBJCXX_COMPILER_TARGET ${_creact_triple})
+set(CMAKE_ASM_COMPILER_TARGET ${_creact_triple})
+
+set(CMAKE_AR llvm-ar)
+set(CMAKE_RANLIB llvm-ranlib)
+set(CMAKE_INSTALL_NAME_TOOL llvm-install-name-tool)
+
+set(CMAKE_EXE_LINKER_FLAGS_INIT "-fuse-ld=lld -Wl,-rpath,@executable_path")
+set(CMAKE_SHARED_LINKER_FLAGS_INIT "-fuse-ld=lld")
+set(CMAKE_MODULE_LINKER_FLAGS_INIT "-fuse-ld=lld")
+
+set(CMAKE_USER_MAKE_RULES_OVERRIDE ${CMAKE_CURRENT_LIST_DIR}/darwin-rules.cmake)
+
+set(CMAKE_INSTALL_NAME_DIR "@rpath")
+set(CMAKE_BUILD_WITH_INSTALL_NAME_DIR ON)
+
+set(CMAKE_FIND_ROOT_PATH ${CREACT_DARWIN_SDK})
+set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
+set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
+set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
+set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE ONLY)
+set(CMAKE_SYSTEM_IGNORE_PATH /usr/lib/x86_64-linux-gnu /usr/lib /lib /usr/local/lib)

@@ -1,0 +1,25 @@
+x-creact-base: &creact-base
+  build:
+    context: ..
+    dockerfile: docker/Dockerfile
+  image: creact:headless
+  pull_policy: build
+
+services:
+  test:
+    <<: *creact-base
+  shell:
+    <<: *creact-base
+    volumes:
+      - ..:/work
+      - creact-build:/work/build
+      - creact-bun:/root/.bun/install/cache
+      - creact-node-modules:/work/node_modules
+    stdin_open: true
+    tty: true
+    command: bash
+
+volumes:
+  creact-build:
+  creact-bun:
+  creact-node-modules:
