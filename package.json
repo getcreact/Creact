@@ -19,7 +19,7 @@
     "deps:check": "bun run scripts/deps.ts check",
     "deps:pin": "bun run scripts/deps.ts pin",
     "generate": "bun run scripts/generate.ts",
-    "build:tooling": "bun run --filter='vite-plugin-creact' build && bun run --filter='creact' build",
+    "build:tooling": "bun run --filter='vite-plugin-creact' build && bun run --filter='@getcreact/creact' build",
     "test": "bun test tools/tests compiler/vite-plugin-creact/tests compiler/runtime-js/tests",
     "lint": "biome lint .",
     "lint:fix": "biome lint --write .",
@@ -28,7 +28,7 @@
     "format:cpp": "bun run scripts/format-cpp.ts",
     "format:cpp:check": "bun run scripts/format-cpp.ts --check",
     "check": "biome check --error-on-warnings . && bun run format:cpp:check",
-    "typecheck": "bun run --filter='vite-plugin-creact' typecheck && bun run --filter='creact' typecheck && tsc -p tools/tsconfig.json"
+    "typecheck": "bun run --filter='vite-plugin-creact' typecheck && bun run --filter='@getcreact/creact' typecheck && tsc -p tools/tsconfig.json"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.5.14",

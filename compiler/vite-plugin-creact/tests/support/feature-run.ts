@@ -9,7 +9,7 @@ import {withProject} from "./vite-project";
 
 const FEATURE_FIXTURES = path.resolve(import.meta.dir, "..", "fixtures", "features");
 
-const MOCK_ROOT_PREAMBLE = `import {createRoot, MockBridge} from "creact";
+const MOCK_ROOT_PREAMBLE = `import {createRoot, MockBridge} from "@getcreact/creact";
 const root = createRoot({bridge: new MockBridge()});
 `;
 

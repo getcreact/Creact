@@ -7,10 +7,10 @@
       "bun"
     ],
     "paths": {
-      "creact": [
+      "@getcreact/creact": [
         "./src/index.ts"
       ],
-      "creact/*": [
+      "@getcreact/creact/*": [
         "./src/*"
       ]
     }

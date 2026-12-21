@@ -4,16 +4,12 @@ This Vite plugin builds a React app for the [creact](https://github.com/getcreac
 
 ## Install
 
-Not on npm yet. Build it in the creact checkout, then link it into your app:
-
 ```bash
-bun install && bun run build:tooling
-cd compiler/runtime-js && bun link && cd ../vite-plugin-creact && bun link
-# in the app
-bun link creact --save && bun link vite-plugin-creact --save
+npm install @getcreact/creact react@~19.3.0 react-reconciler@~0.34.0
+npm install -D vite-plugin-creact vite
 ```
 
-npm, pnpm and tarball installs are in [JS toolchain](https://getcreact.com/docs/integration/js-toolchain#install-into-the-app).
+Use the same version as the C++ runtime your app builds. To link a creact checkout instead, see [JS toolchain](https://getcreact.com/docs/integration/js-toolchain#use-a-creact-checkout-instead).
 
 ## Use
 
@@ -28,7 +24,7 @@ export default defineConfig({
 });
 ```
 
-The app's `tsconfig.json` needs `"jsxImportSource": "creact"`.
+The app's `tsconfig.json` needs `"jsxImportSource": "@getcreact/creact"`.
 
 ## Docs
 

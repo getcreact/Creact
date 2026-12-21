@@ -2,7 +2,7 @@ import {existsSync} from "node:fs";
 import {createRequire} from "node:module";
 import path from "node:path";
 
-export const JSX_IMPORT_SOURCE = "creact";
+export const JSX_IMPORT_SOURCE = "@getcreact/creact";
 
 export const JSX_RUNTIME_FILES: ReadonlyMap<string, string> = new Map([
   [`${JSX_IMPORT_SOURCE}/jsx-runtime`, "jsx-runtime.js"],
@@ -30,7 +30,7 @@ export function resolveRuntimeEntryOrThrow(specifier: string, fromDir: string): 
   throw new Error(
     `[creact] could not resolve the creact runtime ${JSON.stringify(specifier)} from ${fromDir}.\n` +
       `Without it the bundle renders nothing. Fix by either:\n` +
-      `  - linking the "creact" package into the app (bun link creact), or\n` +
+      `  - installing the "@getcreact/creact" package in the app, or\n` +
       `  - setting runtimeJsEntry to an absolute path to compiler/runtime-js/dist/index.js.`,
   );
 }

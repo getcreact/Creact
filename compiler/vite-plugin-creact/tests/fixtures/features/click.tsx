@@ -1,4 +1,4 @@
-import {createRoot, MockBridge} from "creact";
+import {createRoot, MockBridge} from "@getcreact/creact";
 import {useEffect, useState} from "react";
 
 function Counter() {

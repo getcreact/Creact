@@ -9,7 +9,7 @@ function rejects(options: CrPluginOptions, pattern: RegExp): void {
 
 describe("resolveOptions", () => {
   test("defaults the runtime entry to creact", () => {
-    expect(resolveOptions(undefined).runtimeJsEntry).toBe("creact");
+    expect(resolveOptions(undefined).runtimeJsEntry).toBe("@getcreact/creact");
   });
 
   test("defaults the variant pseudos to hover, active and focus", () => {

@@ -63,7 +63,7 @@ describe("buildAppBundle in development mode", () => {
 
   test("bundles the creact runtime instead of importing it", () => {
     expect(code).toContain("createRoot");
-    expect(code).not.toContain("creact/jsx-runtime");
+    expect(code).not.toContain("@getcreact/creact/jsx-runtime");
     expect(code).not.toMatch(/from\s+"creact\//);
   });
 
@@ -75,7 +75,7 @@ describe("buildAppBundle in development mode", () => {
 
 describe("buildAppBundle in production mode", () => {
   test("skips the sourcemap", async () => {
-    const source = `import {createRoot} from "creact";\nexport const root = createRoot();\nroot.render({type: "box"});\n`;
+    const source = `import {createRoot} from "@getcreact/creact";\nexport const root = createRoot();\nroot.render({type: "box"});\n`;
     await withProject({"entry.js": source}, async (dir) => {
       const result = await buildAppBundle({entry: path.join(dir, "entry.js"), outDir: path.join(dir, "dist"), mode: "production", runtimeJsEntry: RUNTIME_ENTRY});
 

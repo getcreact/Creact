@@ -73,7 +73,7 @@ describe("buildAppBundle", () => {
   }, 30_000);
 
   test("compiles JSX against creact's jsx runtime without a tsconfig", async () => {
-    const code = await bundledCode(`import {createRoot} from "creact";\ncreateRoot().render(<box />);\n`);
+    const code = await bundledCode(`import {createRoot} from "@getcreact/creact";\ncreateRoot().render(<box />);\n`);
 
     expect(code).toMatch(/runtime-js\/dist\/jsx-runtime\.js/);
   }, 30_000);
@@ -112,7 +112,7 @@ describe("buildAppBundle", () => {
 
   test("throws when the creact runtime cannot be resolved", async () => {
     const dir = scratchDir();
-    const entry = writeEntry(dir, `import {createRoot} from "creact";\ncreateRoot();\n`);
+    const entry = writeEntry(dir, `import {createRoot} from "@getcreact/creact";\ncreateRoot();\n`);
 
     await expect(buildAppBundle({entry, outDir: path.join(dir, "dist")})).rejects.toThrow(/could not resolve the creact runtime/);
   }, 30_000);

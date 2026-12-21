@@ -1,9 +1,9 @@
-/** @jsxImportSource creact */
+/** @jsxImportSource @getcreact/creact */
 import {afterEach, beforeEach, describe, expect, test} from "bun:test";
 import {act, useState} from "react";
 
-import {createRoot, MockBridge, useBridge, useBridgeEvent} from "creact";
-import {type CrTestHost, installTestHost} from "creact/testing";
+import {createRoot, MockBridge, useBridge, useBridgeEvent} from "@getcreact/creact";
+import {type CrTestHost, installTestHost} from "@getcreact/creact/testing";
 
 type Command = {type: "cart/add"; item: string};
 

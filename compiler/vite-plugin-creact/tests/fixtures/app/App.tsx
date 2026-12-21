@@ -1,4 +1,4 @@
-import {useBridge} from "creact";
+import {useBridge} from "@getcreact/creact";
 import "./App.css";
 
 export default function App() {

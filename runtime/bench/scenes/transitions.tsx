@@ -1,4 +1,4 @@
-import {createRoot} from "creact";
+import {createRoot} from "@getcreact/creact";
 import {useFrame} from "./shared/use-frame";
 import "./shared/scenes.css";
 

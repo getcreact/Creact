@@ -7,7 +7,7 @@ const JSX_RUNTIME_BUILD = ["jsx-runtime.js", "jsx-dev-runtime.js"];
 
 const REACT_COMMONJS = ["react", "react/jsx-runtime", "react/jsx-dev-runtime", "react-reconciler", "react-reconciler/constants.js"];
 
-const CREACT_JSX_RUNTIMES = ["creact/jsx-runtime", "creact/jsx-dev-runtime"];
+const CREACT_JSX_RUNTIMES = ["@getcreact/creact/jsx-runtime", "@getcreact/creact/jsx-dev-runtime"];
 
 afterAll(removeRuntimeBuilds);
 
@@ -58,29 +58,29 @@ describe("optimizeDeps.include injection", () => {
 
 describe("optimizeDeps.exclude injection", () => {
   test("excludes creact and creact/web so the browser host shares one runtime copy", () => {
-    expect(excludeFor([], {optimizeDeps: {exclude: ["lodash-es", "creact"]}})).toEqual(["lodash-es", "creact", "creact/web"]);
+    expect(excludeFor([], {optimizeDeps: {exclude: ["lodash-es", "@getcreact/creact"]}})).toEqual(["lodash-es", "@getcreact/creact", "@getcreact/creact/web"]);
   });
 
   test("excludes the react-dom entries the runtime build ships", () => {
-    expect(excludeFor(REACT_DOM_BUILD)).toEqual(["creact", "creact/web", "react-dom", "react-dom/client", "react-dom/server"]);
+    expect(excludeFor(REACT_DOM_BUILD)).toEqual(["@getcreact/creact", "@getcreact/creact/web", "react-dom", "react-dom/client", "react-dom/server"]);
   });
 
   test("leaves a react-dom entry the runtime build lacks to pre-bundling", () => {
-    expect(excludeFor(["react-dom/index.js"])).toEqual(["creact", "creact/web", "react-dom"]);
+    expect(excludeFor(["react-dom/index.js"])).toEqual(["@getcreact/creact", "@getcreact/creact/web", "react-dom"]);
   });
 });
 
 describe("jsxRuntimeSpecifiers", () => {
   test("lists the jsx runtimes beside the resolved entry", () => {
-    expect(jsxRuntimeSpecifiers("creact", writeRuntimeBuild(JSX_RUNTIME_BUILD))).toEqual(CREACT_JSX_RUNTIMES);
+    expect(jsxRuntimeSpecifiers("@getcreact/creact", writeRuntimeBuild(JSX_RUNTIME_BUILD))).toEqual(CREACT_JSX_RUNTIMES);
   });
 
   test("skips a jsx runtime a custom runtimeJsEntry does not ship", () => {
-    expect(jsxRuntimeSpecifiers("creact", writeRuntimeBuild(["jsx-runtime.js"]))).toEqual(["creact/jsx-runtime"]);
+    expect(jsxRuntimeSpecifiers("@getcreact/creact", writeRuntimeBuild(["jsx-runtime.js"]))).toEqual(["@getcreact/creact/jsx-runtime"]);
   });
 
   test("falls back to the package specifiers when the entry does not resolve", () => {
-    expect(jsxRuntimeSpecifiers("creact", null)).toEqual(CREACT_JSX_RUNTIMES);
+    expect(jsxRuntimeSpecifiers("@getcreact/creact", null)).toEqual(CREACT_JSX_RUNTIMES);
   });
 
   test("lists nothing for another import source", () => {

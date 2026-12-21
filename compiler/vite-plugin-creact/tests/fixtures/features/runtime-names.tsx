@@ -1,4 +1,4 @@
-import {createRoot, MockBridge} from "creact";
+import {createRoot, MockBridge} from "@getcreact/creact";
 import {createElement, useEffect} from "react";
 
 const fromServer = {tag: ["dia", "log"].join(""), handler: ["on", "Click"].join(""), slot: "r" + "ef"};
