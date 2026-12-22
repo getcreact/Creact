@@ -34,7 +34,7 @@ describe("jsxRuntimeBesideEntry", () => {
   test("maps the jsx runtime to the file beside the entry", () => {
     const entry = writeRuntimeBuild(["jsx-runtime.js"]);
 
-    expect(jsxRuntimeBesideEntry(entry, "creact/jsx-runtime")).toBe(path.join(path.dirname(entry), "jsx-runtime.js"));
+    expect(jsxRuntimeBesideEntry(entry, "@getcreact/creact/jsx-runtime")).toBe(path.join(path.dirname(entry), "jsx-runtime.js"));
   });
 
   test("does not treat names inherited from Object.prototype as specifiers", () => {
@@ -48,7 +48,7 @@ describe("filesBesideEntry", () => {
     const dir = path.dirname(entry);
 
     expect([...filesBesideEntry(entry)]).toEqual([
-      ["creact/jsx-runtime", path.join(dir, "jsx-runtime.js")],
+      ["@getcreact/creact/jsx-runtime", path.join(dir, "jsx-runtime.js")],
       ["react-dom/client", path.join(dir, "react-dom", "client.js")],
     ]);
   });

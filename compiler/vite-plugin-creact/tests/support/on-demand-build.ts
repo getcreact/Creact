@@ -8,7 +8,7 @@ export const PLUGIN_DIR = path.resolve(import.meta.dir, "../..");
 
 export const BUILT_RUNTIME_ENTRY = path.resolve(PLUGIN_DIR, "..", "runtime-js", "dist", "index.js");
 
-export const APP_PREAMBLE = `import {createRoot} from "creact";\nexport const root = createRoot();\n`;
+export const APP_PREAMBLE = `import {createRoot} from "@getcreact/creact";\nexport const root = createRoot();\n`;
 
 export function markersIn(code: string, markers: Readonly<Record<string, string>>): string[] {
   return Object.entries(markers)

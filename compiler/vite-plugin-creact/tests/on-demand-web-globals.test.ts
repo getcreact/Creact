@@ -8,7 +8,7 @@ import {esbuildBundle} from "./support/app-bundle";
 import {markersIn, viteBundleCode} from "./support/on-demand-build";
 import {type CrWebGlobalGate, WEB_GLOBAL_GATES, WEB_GLOBAL_NAMES} from "./support/web-global-gates";
 
-const PREAMBLE = `import {createRoot} from "creact";\nexport const root = createRoot;\n`;
+const PREAMBLE = `import {createRoot} from "@getcreact/creact";\nexport const root = createRoot;\n`;
 
 const GATE_NAMES = Object.keys(WEB_GLOBAL_GATES) as readonly CrWebGlobalGate[];
 

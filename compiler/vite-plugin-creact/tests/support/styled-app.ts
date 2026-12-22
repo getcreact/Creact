@@ -4,13 +4,13 @@ import {type CrBundleReport, runBundle} from "./bundle-process";
 import {BUILT_RUNTIME_ENTRY, PLUGIN_DIR, viteBundleCode} from "./on-demand-build";
 import {buildProject, withProject} from "./vite-project";
 
-export const CARD_MAIN = `import {createRoot} from "creact";
+export const CARD_MAIN = `import {createRoot} from "@getcreact/creact";
 import "./app.css";
 createRoot().render({type: "box", props: {className: "card"}});
 `;
 
-export const STYLED_PREAMBLE = `import {createRoot, MockBridge} from "creact";
-import {jsx} from "creact/jsx-runtime";
+export const STYLED_PREAMBLE = `import {createRoot, MockBridge} from "@getcreact/creact";
+import {jsx} from "@getcreact/creact/jsx-runtime";
 import "./app.css";
 const root = createRoot({bridge: new MockBridge()});
 `;

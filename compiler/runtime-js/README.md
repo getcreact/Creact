@@ -1,6 +1,13 @@
-# creact runtime-js {#runtime-js}
+# @getcreact/creact
 
 The React runtime that runs inside creact's QuickJS engine. It renders `box`, `text`, `image`, `nineslice`, `sprite`, `textinput` and `svg` through `__cr_engine`. See details at [Performance](https://getcreact.com/docs/guides/performance).
+
+```bash
+npm install @getcreact/creact react@~19.3.0 react-reconciler@~0.34.0
+npm install -D vite-plugin-creact vite
+```
+
+The C++ runtime comes from [the creact repository](https://github.com/getcreact/Creact) through CMake. Use the same version of both.
 
 Set `jsxImportSource` in your app's tsconfig. Without it, TypeScript uses React's JSX types, where `text` and `image` are SVG elements.
 
@@ -9,7 +16,7 @@ Set `jsxImportSource` in your app's tsconfig. Without it, TypeScript uses React'
 {
   "compilerOptions": {
     "jsx": "react-jsx",
-    "jsxImportSource": "creact"
+    "jsxImportSource": "@getcreact/creact"
   }
 }
 ```
@@ -17,7 +24,7 @@ Set `jsxImportSource` in your app's tsconfig. Without it, TypeScript uses React'
 Then mount your app:
 
 ```tsx
-import {createRoot} from "creact";
+import {createRoot} from "@getcreact/creact";
 import App from "./App";
 
 createRoot().render(<App />);

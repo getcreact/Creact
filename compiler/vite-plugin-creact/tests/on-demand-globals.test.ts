@@ -30,7 +30,7 @@ const APPS = {
 
 const EARLY_USE = {
   "main.ts": `import {weekday} from "./dates";
-import {createRoot} from "creact";
+import {createRoot} from "@getcreact/creact";
 createRoot().render({type: "box", props: {title: weekday}});
 `,
   "dates.ts": `export const weekday = new Intl.DateTimeFormat("en-GB", {weekday: "long"}).format(0);

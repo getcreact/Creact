@@ -1,4 +1,4 @@
-import {createRoot} from "creact";
+import {createRoot} from "@getcreact/creact";
 import "./shared/scenes.css";
 
 createRoot().render(

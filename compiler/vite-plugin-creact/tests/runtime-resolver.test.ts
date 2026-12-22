@@ -25,7 +25,7 @@ describe("runtimeResolverPlugin resolveId", () => {
   test("resolves the creact specifier to the runtime entry", () => {
     const entry = writeRuntimeBuild([]);
 
-    expect(resolveIdOf(entry)("creact")).toBe(entry);
+    expect(resolveIdOf(entry)("@getcreact/creact")).toBe(entry);
   });
 
   test("resolves the configured runtimeJsEntry to itself", () => {
@@ -37,11 +37,11 @@ describe("runtimeResolverPlugin resolveId", () => {
   test("resolves the jsx runtime beside the entry", () => {
     const entry = writeRuntimeBuild(["jsx-runtime.js"]);
 
-    expect(resolveIdOf(entry)("creact/jsx-runtime")).toBe(path.join(path.dirname(entry), "jsx-runtime.js"));
+    expect(resolveIdOf(entry)("@getcreact/creact/jsx-runtime")).toBe(path.join(path.dirname(entry), "jsx-runtime.js"));
   });
 
   test("does not resolve a jsx runtime the build lacks", () => {
-    expect(resolveIdOf(writeRuntimeBuild(["jsx-runtime.js"]))("creact/jsx-dev-runtime")).toBeNull();
+    expect(resolveIdOf(writeRuntimeBuild(["jsx-runtime.js"]))("@getcreact/creact/jsx-dev-runtime")).toBeNull();
   });
 
   test.each([
@@ -61,7 +61,7 @@ describe("runtimeResolverPlugin resolveId", () => {
     expect(resolveIdOf(writeRuntimeBuild(REACT_DOM_BUILD))(specifier)).toBeNull();
   });
 
-  test.each(["react-dom", "creact"])("resolves nothing for %s before the config is resolved", (specifier) => {
+  test.each(["react-dom", "@getcreact/creact"])("resolves nothing for %s before the config is resolved", (specifier) => {
     const resolveId = resolverFor(writeRuntimeBuild(REACT_DOM_BUILD)).resolveId as CrResolveId;
 
     expect(resolveId(specifier)).toBeNull();

@@ -5,14 +5,14 @@ import {removeProject, startDevServer, writeProject} from "./support/vite-projec
 const SHARED_MARKER = "CREACT_SHARED_STATE_MARKER";
 
 const RUNTIME_PACKAGE: Record<string, string> = {
-  "node_modules/creact/package.json": JSON.stringify({
-    name: "creact",
+  "node_modules/@getcreact/creact/package.json": JSON.stringify({
+    name: "@getcreact/creact",
     type: "module",
     exports: {".": "./index.js", "./web": "./web/index.js"},
   }),
-  "node_modules/creact/shared.js": `export const vars = {id: "${SHARED_MARKER}"};`,
-  "node_modules/creact/index.js": `export {vars as runtimeVars} from "./shared.js";`,
-  "node_modules/creact/web/index.js": `export {vars as webVars} from "../shared.js";`,
+  "node_modules/@getcreact/creact/shared.js": `export const vars = {id: "${SHARED_MARKER}"};`,
+  "node_modules/@getcreact/creact/index.js": `export {vars as runtimeVars} from "./shared.js";`,
+  "node_modules/@getcreact/creact/web/index.js": `export {vars as webVars} from "../shared.js";`,
 };
 
 const IMPORT_RE = /(?:\bfrom\s*|\bimport\s*\(?\s*)["']([^"']+)["']/g;
@@ -44,9 +44,9 @@ describe("dev server runtime copies", () => {
   test("serves one copy of the runtime's modules to creact and creact/web", async () => {
     const dir = writeProject({
       ...RUNTIME_PACKAGE,
-      "main.ts": `import {runtimeVars} from "creact";\nimport {webVars} from "creact/web";\nconsole.log(runtimeVars === webVars);`,
+      "main.ts": `import {runtimeVars} from "@getcreact/creact";\nimport {webVars} from "@getcreact/creact/web";\nconsole.log(runtimeVars === webVars);`,
     });
-    const dev = await startDevServer(dir, {runtimeJsEntry: "creact"});
+    const dev = await startDevServer(dir, {runtimeJsEntry: "@getcreact/creact"});
     try {
       const copies = await servedModulesContaining(`${dev.origin}/main.ts`, SHARED_MARKER);
 

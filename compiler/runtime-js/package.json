@@ -1,5 +1,5 @@
 {
-  "name": "creact",
+  "name": "@getcreact/creact",
   "version": "1.0.0",
   "description": "React renderer for creact: reconciler, style resolver and host bridge for the QuickJS engine, plus a browser reference host.",
   "keywords": [
@@ -86,6 +86,9 @@
     "prepack": "bun ../../scripts/package-files.ts copy-legal",
     "postpack": "bun ../../scripts/package-files.ts remove-legal",
     "prepublishOnly": "npm run build"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "peerDependencies": {
     "react": "~19.3.0",
