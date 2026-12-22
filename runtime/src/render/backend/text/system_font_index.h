@@ -3,6 +3,7 @@
 
 #include "render/backend/text/system_font_scan.h"
 
+#include <atomic>
 #include <condition_variable>
 #include <functional>
 #include <memory>
@@ -22,6 +23,8 @@ namespace creact {
         SystemFontIndex(const SystemFontIndex &) = delete;
 
         SystemFontIndex &operator=(const SystemFontIndex &) = delete;
+
+        ~SystemFontIndex();
 
         void warm();
 
@@ -55,7 +58,8 @@ namespace creact {
         FileFaces files_;
         std::unique_ptr<const SystemFontScan> scan_;
         bool scanStarted_ = false;
-        std::jthread scanner_;
+        std::atomic<bool> stopScan_ = false;
+        std::thread scanner_;
     };
 
     SystemFontIndex &systemFontIndex();

@@ -44,6 +44,12 @@ namespace creact {
     SystemFontIndex::SystemFontIndex(DirectoryList directories) : directories_(std::move(directories)) {
     }
 
+    SystemFontIndex::~SystemFontIndex() {
+        stopScan_.store(true, std::memory_order_relaxed);
+        const std::lock_guard lock(joinMu_);
+        if (scanner_.joinable()) scanner_.join();
+    }
+
     void SystemFontIndex::warm() {
         const std::lock_guard lock(mu_);
         startScanLocked();
@@ -65,8 +71,7 @@ namespace creact {
         if (scanStarted_) return;
 
         scanStarted_ = true;
-        scanner_ = std::jthread(
-            [this](const std::stop_token &stop) { publish(scanFontDirectories(directories_(), stop)); });
+        scanner_ = std::thread([this] { publish(scanFontDirectories(directories_(), stopScan_)); });
     }
 
     void SystemFontIndex::publish(std::unique_ptr<const SystemFontScan> scan) {
