@@ -64,6 +64,25 @@ namespace creact {
         }
 
         template<class Destroy>
+        size_t dropFree(Destroy &&destroy) {
+            size_t kept = 0;
+            size_t dropped = 0;
+            for (Entry &entry: entries_) {
+                if (!entry.busy) {
+                    destroy(entry.target, entry.width, entry.height);
+                    ++dropped;
+                    continue;
+                }
+
+                entries_[kept++] = entry;
+            }
+
+            entries_.resize(kept);
+
+            return dropped;
+        }
+
+        template<class Destroy>
         void clear(Destroy &&destroy) {
             for (Entry &entry: entries_) destroy(entry.target, entry.width, entry.height);
             forget();

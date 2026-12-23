@@ -68,6 +68,46 @@ namespace creact::test {
         CHECK(pool.size() == 0);
     }
 
+    TEST_CASE("layer pool: dropping free targets destroys only the ones not in use") {
+        LayerPool<int> pool;
+        TargetLog targets;
+        const auto create = [&](int, int) { return targets.create(); };
+        const auto destroy = [&](int target, int, int) { targets.destroyed.push_back(target); };
+
+        const int released = pool.acquire(64, 64, create);
+        const int busy = pool.acquire(128, 128, create);
+        pool.release(released);
+
+        CHECK(pool.dropFree(destroy) == 1);
+        CHECK(targets.destroyed == std::vector<int>{released});
+        CHECK(pool.size() == 1);
+        CHECK(pool.busy() == 1);
+        CHECK(pool.dropFree(destroy) == 0);
+
+        pool.release(busy);
+        CHECK(pool.acquire(128, 128, create) == busy);
+    }
+
+    TEST_CASE("layer pool: free targets can be dropped while a new one is created") {
+        LayerPool<int> pool;
+        TargetLog targets;
+        const auto create = [&](int, int) { return targets.create(); };
+        const auto destroy = [&](int target, int, int) { targets.destroyed.push_back(target); };
+
+        const int released = pool.acquire(64, 64, create);
+        pool.release(released);
+        const int replacement = pool.acquire(128, 128, [&](int, int) {
+            CHECK(pool.dropFree(destroy) == 1);
+
+            return targets.create();
+        });
+
+        CHECK(replacement != 0);
+        CHECK(targets.destroyed == std::vector<int>{released});
+        CHECK(pool.size() == 1);
+        CHECK(pool.busy() == 1);
+    }
+
     TEST_CASE("layer pool: after a failed create it stops creating but still hands out free targets") {
         LayerPool<int> pool;
         TargetLog targets;
