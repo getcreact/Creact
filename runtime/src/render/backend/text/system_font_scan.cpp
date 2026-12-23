@@ -69,7 +69,7 @@ namespace creact {
         }
 
         void scanFontDirectory(SystemFontScan &scan, const std::string &dir, ScanProgress &progress,
-                               const std::stop_token &stop) {
+                               const std::atomic<bool> &stop) {
             std::error_code ec;
             const std::filesystem::path root = pathFromUtf8(dir);
             if (!std::filesystem::is_directory(root, ec)) return;
@@ -77,7 +77,8 @@ namespace creact {
             DirectoryIterator it(root, std::filesystem::directory_options::skip_permission_denied, ec);
             if (ec) return;
 
-            while (it != DirectoryIterator() && progress.files < kMaxIndexedFiles && !stop.stop_requested()) {
+            while (it != DirectoryIterator() && progress.files < kMaxIndexedFiles &&
+                   !stop.load(std::memory_order_relaxed)) {
                 scanFontFile(scan, *it, progress);
                 if (!advancePastEntry(it, dir)) return;
             }
@@ -103,7 +104,7 @@ namespace creact {
     }
 
     std::unique_ptr<const SystemFontScan> scanFontDirectories(const std::vector<std::string> &directories,
-                                                              const std::stop_token &stop) {
+                                                              const std::atomic<bool> &stop) {
         const auto started = std::chrono::steady_clock::now();
         auto scan = std::make_unique<SystemFontScan>();
         ScanProgress progress;

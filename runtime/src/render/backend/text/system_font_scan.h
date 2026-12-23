@@ -3,9 +3,9 @@
 
 #include "render/backend/text/font_tables.h"
 
+#include <atomic>
 #include <cstddef>
 #include <memory>
-#include <stop_token>
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -29,7 +29,7 @@ namespace creact {
     std::vector<SystemFaceRef> readSystemFaces(const std::string &path);
 
     std::unique_ptr<const SystemFontScan> scanFontDirectories(const std::vector<std::string> &directories,
-                                                              const std::stop_token &stop);
+                                                              const std::atomic<bool> &stop);
 }
 
 #endif

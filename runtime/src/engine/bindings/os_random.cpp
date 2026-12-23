@@ -16,7 +16,7 @@
 #include <cerrno>
 #include <sys/random.h>
 #elif defined(__SWITCH__)
-#include <switch/kernel/random.h>
+#include <switch.h>
 #endif
 
 namespace creact {
